@@ -1102,8 +1102,8 @@ document.querySelectorAll(".reveal").forEach(r=>obs.observe(r));
 // GAME
 const cv=document.getElementById("tgt"),ctx=cv.getContext("2d");
 const TX=cv.width/2,TY=cv.height/2,TR=Math.min(cv.width,cv.height)*0.44;
-// 2:1 Lissajous — x half-period 172 frames ≈ 2.9 s, centre crossing every ~3 s
-// Elastic reflection (2*wall-pos) keeps the path exact; simple flip drifts off-centre
+// Wall-bounce with random angle nudge on each reflection — same speed, varied path
+const SPDHYPOT=Math.hypot(1.5,1.84);
 let score=0,shots=0,gameOver=false,aim={x:115,y:58,vx:1.5,vy:1.84},rips=[];
 function gameReset(){score=0;shots=0;gameOver=false;rips=[];aim.x=115;aim.y=58;aim.vx=1.5;aim.vy=1.84;document.getElementById("sv").textContent=0;document.getElementById("sh").textContent=0;document.getElementById("gm").textContent="Click when the crosshair lines up!";}
 function drawTarget(){
@@ -1129,10 +1129,10 @@ function drawCrosshair(x,y){
   drawTarget();
   if(!gameOver){
     aim.x+=aim.vx;aim.y+=aim.vy;
-    if(aim.x<16){aim.x=32-aim.x;aim.vx=Math.abs(aim.vx);}
-    else if(aim.x>cv.width-16){aim.x=2*(cv.width-16)-aim.x;aim.vx=-Math.abs(aim.vx);}
-    if(aim.y<16){aim.y=32-aim.y;aim.vy=Math.abs(aim.vy);}
-    else if(aim.y>cv.height-16){aim.y=2*(cv.height-16)-aim.y;aim.vy=-Math.abs(aim.vy);}
+    if(aim.x<16){aim.x=32-aim.x;aim.vx=Math.abs(aim.vx);aim.vy+=(Math.random()-.5)*1.2;const s1=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=s1;aim.vy*=s1;}
+    else if(aim.x>cv.width-16){aim.x=2*(cv.width-16)-aim.x;aim.vx=-Math.abs(aim.vx);aim.vy+=(Math.random()-.5)*1.2;const s2=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=s2;aim.vy*=s2;}
+    if(aim.y<16){aim.y=32-aim.y;aim.vy=Math.abs(aim.vy);aim.vx+=(Math.random()-.5)*1.2;const s3=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=s3;aim.vy*=s3;}
+    else if(aim.y>cv.height-16){aim.y=2*(cv.height-16)-aim.y;aim.vy=-Math.abs(aim.vy);aim.vx+=(Math.random()-.5)*1.2;const s4=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=s4;aim.vy*=s4;}
   }
   rips=rips.filter(r=>r.o>0);
   rips.forEach(r=>{ctx.beginPath();ctx.arc(r.x,r.y,r.rad,0,Math.PI*2);ctx.strokeStyle=`rgba(232,96,60,${r.o})`;ctx.lineWidth=2;ctx.stroke();r.rad+=3;r.o-=.055;});
