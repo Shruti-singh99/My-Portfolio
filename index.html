@@ -548,7 +548,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
     <div class="about-text reveal">
       <h2 class="st">Trained in marketing.<br/>Practised in product.</h2>
       <p>I started in business development, moved through market research and GTM strategy, and into product — where <strong>marketing and product finally clicked together</strong>. Understanding users isn't something I do for work. <em style="color: #E8603C;">It's how I think.</em></p>
-      <p>At Altimetrik, I own the product roadmap for a global logistics intelligence platform — translating messy client needs into clean, scalable solutions. Outside of work, I'm building things with AI, reading slowly and deliberately, and exploring cities on foot like a local. Friends also bring me their business ideas — helping them with positioning and GTM is my idea of fun.</p>
+      <p>At Altimetrik, I own the product roadmap for a global logistics intelligence platform — turning complex client requirements into clear, scalable product solutions. Outside of work, I'm building things with AI, reading slowly and deliberately, and exploring cities on foot like a local. Friends also bring me their business ideas — helping them with positioning and GTM is my idea of fun.</p>
     </div>
     <div class="about-sidebar reveal">
       <p class="about-quote">Numbers tell you what happened. People tell you why. I chase both.</p>
@@ -1102,8 +1102,21 @@ document.querySelectorAll(".reveal").forEach(r=>obs.observe(r));
 // GAME
 const cv=document.getElementById("tgt"),ctx=cv.getContext("2d");
 const TX=cv.width/2,TY=cv.height/2,TR=Math.min(cv.width,cv.height)*0.44;
-let score=0,shots=0,gameOver=false,aim={x:103,y:43,vx:1.7,vy:2.08},rips=[];
-function gameReset(){score=0;shots=0;gameOver=false;rips=[];aim.x=103;aim.y=43;aim.vx=1.7;aim.vy=2.08;document.getElementById("sv").textContent=0;document.getElementById("sh").textContent=0;document.getElementById("gm").textContent="Click when the crosshair lines up!";}
+// Spring-based aim: K=spring pull, DAMP=friction, HDAMP=hold-period friction, NUDGE=impulse amplitude
+const AIM_K=0.055,AIM_DAMP=0.90,AIM_HDAMP=0.70,AIM_NUDGE=2.0;
+let score=0,shots=0,gameOver=false,rips=[];
+let aim={x:TX,y:TY,vx:0,vy:0};
+let aimF=0,nextNudge=0,holdEnd=0,nextHold=150;
+const AIM_DEBUG=new URLSearchParams(location.search).has('aimdebug');
+let dbBuf=[],dbTimer=0;
+function gameReset(){
+  score=0;shots=0;gameOver=false;rips=[];
+  aim.x=TX;aim.y=TY;aim.vx=0;aim.vy=0;
+  aimF=0;nextNudge=0;holdEnd=0;nextHold=150;
+  document.getElementById("sv").textContent=0;
+  document.getElementById("sh").textContent=0;
+  document.getElementById("gm").textContent="Click when the crosshair lines up!";
+}
 function drawTarget(){
   ctx.fillStyle="#161613";ctx.fillRect(0,0,cv.width,cv.height);
   ctx.beginPath();ctx.arc(TX,TY,TR,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
@@ -1125,7 +1138,41 @@ function drawCrosshair(x,y){
 }
 (function gl(){
   drawTarget();
-  if(!gameOver){aim.x+=aim.vx;aim.y+=aim.vy;if(aim.x<16||aim.x>cv.width-16)aim.vx*=-1;if(aim.y<16||aim.y>cv.height-16)aim.vy*=-1;}
+  if(!gameOver){
+    aimF++;
+    const hold=aimF<holdEnd;
+    // Spring force toward centre, independent per axis
+    aim.vx+=AIM_K*(TX-aim.x);
+    aim.vy+=AIM_K*(TY-aim.y);
+    // Friction — heavier during hold so the crosshair settles
+    const damp=hold?AIM_HDAMP:AIM_DAMP;
+    aim.vx*=damp;aim.vy*=damp;
+    // Random muscle-tremor nudge at irregular intervals (suppressed during hold)
+    if(!hold&&aimF>=nextNudge){
+      aim.vx+=(Math.random()-.5)*AIM_NUDGE*2;
+      aim.vy+=(Math.random()-.5)*AIM_NUDGE*2;
+      nextNudge=aimF+12+Math.floor(Math.random()*18);
+    }
+    // Schedule hold moments every 2–4 s
+    if(aimF>=nextHold){
+      holdEnd=aimF+36+Math.floor(Math.random()*36);
+      nextHold=aimF+120+Math.floor(Math.random()*120);
+    }
+    aim.x+=aim.vx;aim.y+=aim.vy;
+    // Soft canvas clamp (keeps crosshair on the target disc)
+    aim.x=Math.max(12,Math.min(cv.width-12,aim.x));
+    aim.y=Math.max(12,Math.min(cv.height-12,aim.y));
+    // Debug: log ring distribution every 10 s when ?aimdebug=1
+    if(AIM_DEBUG){
+      const dd=Math.hypot(aim.x-TX,aim.y-TY);
+      dbBuf.push(dd<TR*.06?10:dd<TR*.14?9:dd<TR*.26?8:dd<TR*.34?7:dd<TR*.42?5:dd<TR*.6?3:dd<TR?1:0);
+      if(++dbTimer>=600){
+        const n=dbBuf.length,pct=r=>(dbBuf.filter(v=>v===r).length/n*100).toFixed(1);
+        console.log('[AimDebug 10s] 10:'+pct(10)+'% 9:'+pct(9)+'% 8:'+pct(8)+'% 7:'+pct(7)+'% 5:'+pct(5)+'% 3:'+pct(3)+'% 1:'+pct(1)+'% out:'+pct(0)+'%');
+        dbBuf=[];dbTimer=0;
+      }
+    }
+  }
   rips=rips.filter(r=>r.o>0);
   rips.forEach(r=>{ctx.beginPath();ctx.arc(r.x,r.y,r.rad,0,Math.PI*2);ctx.strokeStyle=`rgba(232,96,60,${r.o})`;ctx.lineWidth=2;ctx.stroke();r.rad+=3;r.o-=.055;});
   drawCrosshair(aim.x,aim.y);
@@ -1140,7 +1187,6 @@ cv.addEventListener("click",()=>{
     score+=p;document.getElementById("sv").textContent=score;
     if(shots<5){document.getElementById("gm").textContent={10:"Bullseye! 🎯",9:"Outstanding! ✨",8:"Great shot!",7:"Good hit! 👍",5:"Hit!",3:"Outer zone",1:"Barely in"}[p];}
     rips.push({x:aim.x,y:aim.y,rad:5,o:.85});
-    if(shots<5){const sp=Math.hypot(aim.vx*=1.08,aim.vy*=1.08);if(sp>6.5){aim.vx=aim.vx/sp*6.5;aim.vy=aim.vy/sp*6.5;}}
   }else{
     if(shots<5)document.getElementById("gm").textContent="Missed! Steady your aim 🫁";
   }
