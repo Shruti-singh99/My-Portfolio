@@ -209,6 +209,11 @@ h2.st{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.85rem);font
 .about-cards{display:flex;flex-direction:column;gap:14px}
 .about-card{background:var(--coral-light);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:13px;font-size:.88rem;color:var(--mid);font-weight:500;line-height:1.45}
 .about-card i{color:var(--coral);font-size:1rem;flex-shrink:0;width:16px;text-align:center}
+.about-coffee{display:flex;align-items:center;gap:14px;margin-top:32px;padding-top:32px;border-top:1px solid rgba(0,0,0,.09)}
+[data-theme="dark"] .about-coffee,.dark-mode .about-coffee{border-top-color:rgba(255,255,255,.1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .about-coffee{border-top-color:rgba(255,255,255,.1)}}
+.about-coffee-label{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.about-coffee-text{font-size:.8rem;color:var(--mid);line-height:1.6}
 
 /* EDUCATION */
 #education{background:var(--white)}
@@ -613,6 +618,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
       </div>
     </div>
   </div>
+  <div class="about-coffee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg><span class="about-coffee-label">Off the Clock · </span><span class="about-coffee-text">Home brewer, always experimenting with grind, ratio and method. Part of a Bangalore coffee community that's become family.</span></div>
 </section>
 
 <!-- EDUCATION -->
