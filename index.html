@@ -209,11 +209,6 @@ h2.st{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.85rem);font
 .about-cards{display:flex;flex-direction:column;gap:14px}
 .about-card{background:var(--coral-light);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:13px;font-size:.88rem;color:var(--mid);font-weight:500;line-height:1.45}
 .about-card i{color:var(--coral);font-size:1rem;flex-shrink:0;width:16px;text-align:center}
-.about-coffee{display:flex;align-items:center;gap:14px;margin-top:32px;padding-top:32px;border-top:1px solid rgba(0,0,0,.09)}
-[data-theme="dark"] .about-coffee,.dark-mode .about-coffee{border-top-color:rgba(255,255,255,.1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .about-coffee{border-top-color:rgba(255,255,255,.1)}}
-.about-coffee-label{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
-.about-coffee-text{font-size:.8rem;color:var(--mid);line-height:1.6}
 
 /* EDUCATION */
 #education{background:var(--white)}
@@ -444,7 +439,33 @@ h2.st{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.85rem);font
 
 /* BEYOND */
 
+/* COFFEE CLOSER */
+.coffee-closer{display:flex;align-items:flex-start;gap:48px;padding:72px 0 56px;max-width:900px}
+.coffee-cup-wrap{flex-shrink:0;width:96px}
+.coffee-cup-wrap svg{width:96px;height:96px}
+.coffee-closer-text{max-width:640px}
+.coffee-closer-text .label{margin-bottom:16px}
+.coffee-closer-text h3{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:14px}
+.coffee-closer-text p{font-size:.9rem;color:var(--mid);line-height:1.75}
+/* Steam animation */
+@keyframes steam-rise{0%{opacity:0;transform:translateY(0) scaleX(1)}40%{opacity:.7}100%{opacity:0;transform:translateY(-18px) scaleX(1.3)}}
+.steam-line{animation:steam-rise 2.2s ease-in-out infinite;transform-origin:center bottom}
+.steam-line:nth-child(2){animation-delay:.7s}
+.steam-line:nth-child(3){animation-delay:1.4s}
+/* Cup fill: liquid rises from bottom */
+.cup-liquid{transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+.coffee-closer.in-view .cup-liquid{transform:scaleY(1)}
+@media(prefers-reduced-motion:reduce){
+  .steam-line{animation:none;opacity:.5}
+  .cup-liquid{transform:scaleY(1);transition:none}
+}
+@media(max-width:700px){
+  .coffee-closer{flex-direction:column;gap:24px;padding:52px 0 40px}
+  .coffee-cup-wrap{width:72px}
+  .coffee-cup-wrap svg{width:72px;height:72px}
+}
 /* ACHIEVEMENTS */
+
 #achievements{background:var(--white)}
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
 .ach-card{background:var(--white);border-radius:var(--r);padding:18px;border:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
@@ -618,7 +639,6 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
       </div>
     </div>
   </div>
-  <div class="about-coffee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg><span class="about-coffee-label">Off the Clock · </span><span class="about-coffee-text">Home brewer, always experimenting with grind, ratio and method. Part of a Bangalore coffee community that's become family.</span></div>
 </section>
 
 <!-- EDUCATION -->
@@ -901,6 +921,36 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
   </div>
 </section>
 
+<!-- COFFEE CLOSER -->
+<section id="coffee-closer" style="background:var(--white);padding:0 60px">
+  <div class="coffee-closer reveal">
+    <div class="coffee-cup-wrap">
+      <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Steam lines -->
+        <line class="steam-line" x1="36" y1="18" x2="34" y2="6" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>
+        <line class="steam-line" x1="48" y1="18" x2="46" y2="4" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>
+        <line class="steam-line" x1="60" y1="18" x2="58" y2="6" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Cup body -->
+        <path d="M20 28 H76 L70 76 Q70 80 66 80 H30 Q26 80 26 76 Z" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" fill="var(--white)"/>
+        <!-- Liquid fill (clipped to cup shape) -->
+        <clipPath id="cup-clip">
+          <path d="M22 46 H74 L70 76 Q70 80 66 80 H30 Q26 80 26 76 Z"/>
+        </clipPath>
+        <rect class="cup-liquid" x="20" y="46" width="56" height="34" fill="var(--coral)" opacity="0.22" clip-path="url(#cup-clip)"/>
+        <!-- Saucer -->
+        <ellipse cx="48" cy="84" rx="30" ry="5" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+        <!-- Handle -->
+        <path d="M76 40 Q90 40 90 54 Q90 68 76 68" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="coffee-closer-text">
+      <div class="label">Away from the Range</div>
+      <h3>Most of my favourite people started as strangers over coffee.</h3>
+      <p>Shooting is just me and the target. Coffee is the opposite: a new brew to try, a new person to talk to, and a few friends who are now family.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ACHIEVEMENTS -->
 <section id="achievements">
   <div class="label">Recognition</div>
@@ -1163,6 +1213,17 @@ document.querySelectorAll("a,button,.book-card,.skill-pill,.tl-head,.stat,.edu-c
   el.addEventListener("mouseenter",()=>cr.classList.add("big"));
   el.addEventListener("mouseleave",()=>cr.classList.remove("big"));
 });
+
+// Coffee closer: trigger cup fill on scroll-in
+(function(){
+  var el=document.querySelector('.coffee-closer');
+  if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('in-view');return;}
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){el.classList.add('in-view');ob.disconnect();}});
+  },{threshold:0.3});
+  ob.observe(el);
+})();
 
 // NAV
 // MOBILE MENU — open/close the section list
