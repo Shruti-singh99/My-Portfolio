@@ -329,9 +329,9 @@ h2.st{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.85rem);font
 @media(prefers-reduced-motion:reduce){.game-pts-flash{display:none}}
 .game-shots-inline{font-size:.7rem;color:rgba(240,237,232,.38);white-space:nowrap}
 .shoot-game-card .gmsg{font-size:.72rem;color:rgba(240,237,232,.52);text-align:center;line-height:1.4;min-height:1em;padding:0 4px}
-.game-comment{font-size:.72rem;color:rgba(240,237,232,.52);text-align:center;line-height:1.4;min-height:2.6em;padding-top:6px;opacity:0;transition:opacity .4s}
+.game-comment{font-size:.8rem;color:rgba(240,237,232,.82);text-align:center;line-height:1.4;min-height:2.6em;padding-top:6px;opacity:0;transition:opacity .4s}
 .game-comment.show{opacity:1}
-.game-hint{background:var(--coral-light);border-radius:12px;padding:14px 18px;font-size:1rem;line-height:1.5;text-align:center;color:var(--ink);visibility:hidden;margin-bottom:16px}
+.game-hint{font-size:.85rem;line-height:1.5;text-align:center;color:var(--coral);visibility:hidden;padding:4px 0 12px}
 .game-hint.show{visibility:visible}
 .fact-card{border-left:2px solid var(--coral);padding:0 0 0 16px;margin-bottom:28px;background:none;border-radius:0}
 .fact-card h4{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
@@ -539,7 +539,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
   #tgt{order:3;width:100%;max-width:290px;aspect-ratio:290/190;height:auto;margin-bottom:16px}
   .game-under-row{order:4;flex-wrap:wrap;width:100%;justify-content:space-around;gap:8px}
   .game-score-inline,.game-shots-inline{flex:1;text-align:center;min-width:80px}
-  .game-comment{order:5;width:100%}.game-hint{order:6;width:100%;font-size:.9375rem}.game-restart{order:7;min-height:44px;margin-top:8px;padding:0 20px;align-self:center}
+  .game-comment{order:5;width:100%}.game-hint{order:6;width:100%}.game-restart{order:7;min-height:44px;margin-top:8px;padding:0 20px;align-self:center}
 }
 .only-mob{display:none}
 /* ===== PHONES ONLY ===== */
@@ -857,7 +857,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
       </div>
       <div class="gmsg" id="gm">Click when the crosshair lines up!</div>
       <div class="game-comment" id="gc" aria-live="polite"></div>
-      <p class="game-hint" id="gh"><strong>The real thing is even better.</strong> Find a shooting range near you and try it with a coach.</p>
+      <p class="game-hint" id="gh">The real thing is even better. Find a shooting range near you and try it with a coach.</p>
       <button class="game-restart" onclick="gameReset()" style="padding:4px 14px;background:transparent;border:1px solid #E8603C;border-radius:100px;color:#E8603C;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;cursor:pointer;letter-spacing:.04em;white-space:nowrap">↺ Restart</button>
     </div>
   </div>
