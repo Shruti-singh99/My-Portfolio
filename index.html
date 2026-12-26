@@ -1353,11 +1353,11 @@ function doBounce(isXwall){
     const sc=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=sc;aim.vy*=sc;
   }
 }
-const RING_FRACS=[0.42,0.5,0.6,0.7,0.8,0.9,1.0];
+const RING_FRACS=[0.42,0.5,0.6,0.7,0.8,0.9,1.0];const SCORE_FRACS=[0.06,0.14,0.26,0.34,0.42,0.5,0.6,0.7,0.8];
 function drawTarget(){
   ctx.fillStyle="#161613";ctx.fillRect(0,0,cv.width,cv.height);
   ctx.beginPath();ctx.arc(TX,TY,TR,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
-  RING_FRACS.slice(1,6).forEach(f=>{ctx.beginPath();ctx.arc(TX,TY,TR*f,0,Math.PI*2);ctx.strokeStyle="#777";ctx.lineWidth=0.7;ctx.stroke();});
+  RING_FRACS.slice(1,5).forEach(f=>{ctx.beginPath();ctx.arc(TX,TY,TR*f,0,Math.PI*2);ctx.strokeStyle="#777";ctx.lineWidth=0.7;ctx.stroke();});
   ctx.beginPath();ctx.arc(TX,TY,TR*0.42,0,Math.PI*2);ctx.fillStyle="#111";ctx.fill();
   [0.34,0.26].forEach(f=>{ctx.beginPath();ctx.arc(TX,TY,TR*f,0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,0.28)";ctx.lineWidth=0.6;ctx.stroke();});
   ctx.beginPath();ctx.arc(TX,TY,TR*0.14,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
@@ -1392,10 +1392,10 @@ cv.addEventListener("click",()=>{
   if(gameOver)return;
   shots++;document.getElementById("sh").textContent=shots;
   const d=Math.hypot(aim.x-TX,aim.y-TY);
-  const p=d<=TR*RING_FRACS[0]?10:d<=TR*RING_FRACS[1]?9:d<=TR*RING_FRACS[2]?8:d<=TR*RING_FRACS[3]?7:d<=TR*RING_FRACS[4]?6:d<=TR*RING_FRACS[5]?5:d<=TR?4:0;
+  const p=d<=TR*SCORE_FRACS[0]?10:d<=TR*SCORE_FRACS[1]?9:d<=TR*SCORE_FRACS[2]?8:d<=TR*SCORE_FRACS[3]?7:d<=TR*SCORE_FRACS[4]?6:d<=TR*SCORE_FRACS[5]?5:d<=TR*SCORE_FRACS[6]?4:d<=TR*SCORE_FRACS[7]?3:d<=TR*SCORE_FRACS[8]?2:d<=TR?1:0;
   if(p>0){
     score+=p;document.getElementById("sv").textContent=score;var fl=document.getElementById('ptsFlash');if(fl){fl.textContent='+'+p;fl.classList.remove('show');void fl.offsetWidth;fl.classList.add('show');}
-    if(shots<5){document.getElementById("gm").textContent={10:"Bullseye! 🎯",9:"Outstanding! ✨",8:"Great shot!",7:"Good hit! 👍",6:"Solid hit!",5:"Hit!",4:"On target"}[p]||"Hit!";}
+    if(shots<5){document.getElementById("gm").textContent={10:"Bullseye! 🎯",9:"Outstanding! ✨",8:"Great shot!",7:"Good hit! 👍",6:"Solid hit!",5:"Hit!",4:"On target",3:"On the board",2:"Edge shot",1:"Just in!"}[p]||"Hit!";}
     rips.push({x:aim.x,y:aim.y,rad:5,o:.85});
   }else{
     if(shots<5)document.getElementById("gm").textContent="Missed! Steady your aim.";
