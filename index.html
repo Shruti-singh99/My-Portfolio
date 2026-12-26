@@ -67,6 +67,7 @@ body,nav,section,.tl-head,.tl-body,.ai-card,.ask-shruti,.ach-card,.edu-card,.bey
 .menu-toggle .ic-close{display:none}
 nav.menu-open .menu-toggle .ic-menu{display:none}
 nav.menu-open .menu-toggle .ic-close{display:block}
+@media(min-width:901px){.hero-photo-col{top:-32px;right:16px}}
 @media(max-width:900px){
   .menu-toggle{display:grid}
   nav.menu-open{border-color:var(--border);background:var(--white)}
@@ -325,6 +326,10 @@ h2.st{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,3.8vw,2.85rem);font
 @media(prefers-reduced-motion:reduce){.game-pts-flash{display:none}}
 .game-shots-inline{font-size:.7rem;color:rgba(240,237,232,.38);white-space:nowrap}
 .shoot-game-card .gmsg{font-size:.72rem;color:rgba(240,237,232,.52);text-align:center;line-height:1.4;min-height:1em;padding:0 4px}
+.game-comment{font-size:.72rem;color:rgba(240,237,232,.52);text-align:center;line-height:1.4;min-height:2.6em;padding-top:6px;opacity:0;transition:opacity .4s}
+.game-comment.show{opacity:1}
+.game-hint{font-size:.63rem;color:rgba(240,237,232,.3);text-align:center;line-height:1.4;padding:4px 6px 8px;visibility:hidden}
+.game-hint.show{visibility:visible}
 .fact-card{border-left:2px solid var(--coral);padding:0 0 0 16px;margin-bottom:28px;background:none;border-radius:0}
 .fact-card h4{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
 .fact-card p{font-size:.86rem;color:#b0aca6;line-height:1.65;margin-top:0}
@@ -531,7 +536,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
   #tgt{order:3;width:100%;max-width:290px;aspect-ratio:290/190;height:auto;margin-bottom:16px}
   .game-under-row{order:4;flex-wrap:wrap;width:100%;justify-content:space-around;gap:8px}
   .game-score-inline,.game-shots-inline{flex:1;text-align:center;min-width:80px}
-  .game-under-row>button{flex:1 1 100%;min-height:44px;margin-top:16px;padding:0 14px}
+  .game-comment{order:5;width:100%}.game-hint{order:6;width:100%}.game-restart{order:7;min-height:44px;margin-top:8px;padding:0 20px;align-self:center}
 }
 .only-mob{display:none}
 /* ===== PHONES ONLY ===== */
@@ -642,7 +647,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
     <div class="about-text reveal">
       <h2 class="st">Trained in marketing.<br/>Practised in product.</h2>
       <p>I started in business development, moved through market research and GTM strategy, and into product — where <strong>marketing and product finally clicked together</strong>. Understanding users isn't something I do for work. <em style="color: #E8603C;">It's how I think.</em></p>
-      <p>At Altimetrik, I own the product roadmap for a global logistics intelligence platform — turning complex client requirements into clear, scalable product solutions. Outside of work, I'm building things with AI, reading slowly and deliberately, and exploring cities on foot like a local. Friends also bring me their business ideas — helping them with positioning and GTM is my idea of fun.</p>
+      <p>At Altimetrik, I owned the product roadmap for a global logistics intelligence platform — turning complex client requirements into clear, scalable product solutions. Outside of work, I'm building things with AI, reading slowly and deliberately, and exploring cities on foot like a local. Friends also bring me their business ideas — helping them with positioning and GTM is my idea of fun.</p>
     </div>
     <div class="about-sidebar reveal">
       <p class="about-quote">Numbers tell you what happened. People tell you why. I chase both.</p>
@@ -716,7 +721,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
   <h2 class="st">Less telling.<br/>More showing.</h2>
   <p class="section-intro reveal">Four moments that shaped how I work, from a rickshaw full of posters to a product roadmap.</p>
   <div class="work-grid reveal">
-    <article class="work-card wc-coral wc-wide">
+    <article class="work-card wc-soft wc-wide">
       <div class="work-top"><span class="work-tag">Marketing · Distribution</span><span class="work-org">Emami · 2024</span></div>
       <div class="work-stat">100+</div>
       <div class="work-stat-lbl">retailers, wholesalers and distributors heard</div>
@@ -741,9 +746,9 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
       </div>
     </article>
     <article class="work-card wc-soft">
-      <div class="work-top"><span class="work-tag">Product</span><span class="work-org">Altimetrik · 2025–now</span></div>
+      <div class="work-top"><span class="work-tag">Product</span><span class="work-org">Altimetrik · 2025–26</span></div>
       <div class="work-stat">Team <small>of</small> 10</div>
-      <div class="work-stat-lbl">that I lead as Product Owner, with zero product background going in</div>
+      <div class="work-stat-lbl">that I led as Product Owner, with zero product background going in</div>
       <h3>From client chaos to a clear roadmap 🗺️</h3>
       <button class="work-more" type="button" aria-expanded="false">The story <span>▾</span></button>
       <div class="work-steps">
@@ -752,7 +757,7 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
         <p style="display:block;font-style:italic;margin-top:4px">Recognised with Altimetrik’s Execution Award, 2026.</p>
       </div>
     </article>
-    <article class="work-card wc-ink wc-wide">
+    <article class="work-card wc-light wc-wide">
       <div class="work-top"><span class="work-tag">BD · Partnerships</span><span class="work-org">The CSR Journal · 2021–22</span></div>
       <div class="work-stat">🏆</div>
       <div class="work-stat-lbl">Young Achiever Award, 2021</div>
@@ -846,9 +851,11 @@ footer{padding:20px 60px;text-align:center;font-size:.74rem;color:var(--muted);b
       <div class="game-under-row">
         <div class="game-score-inline">Score&nbsp;<span id="sv">0</span><span class="game-pts-flash" id="ptsFlash"></span></div>
         <div class="game-shots-inline">Shot&nbsp;<span id="sh">0</span>&nbsp;of&nbsp;5</div>
-        <button onclick="gameReset()" style="padding:4px 14px;background:transparent;border:1px solid #E8603C;border-radius:100px;color:#E8603C;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;cursor:pointer;letter-spacing:.04em;white-space:nowrap">↺ Restart</button>
       </div>
       <div class="gmsg" id="gm">Click when the crosshair lines up!</div>
+      <div class="game-comment" id="gc" aria-live="polite"></div>
+      <p class="game-hint" id="gh">The real thing is even better. Find a shooting range near you and try it with a coach.</p>
+      <button class="game-restart" onclick="gameReset()" style="padding:4px 14px;background:transparent;border:1px solid #E8603C;border-radius:100px;color:#E8603C;font-family:'Inter',sans-serif;font-size:.68rem;font-weight:500;cursor:pointer;letter-spacing:.04em;white-space:nowrap">↺ Restart</button>
     </div>
   </div>
 </section>
@@ -1063,7 +1070,7 @@ const EXP=[
     "Planned and executed digital and social media marketing campaigns to drive brand visibility, stakeholder engagement, and event registrations.",
     "Collaborated cross-functionally with editorial and events teams to align commercial goals with content strategy and award positioning."
   ]},
-  {role:"Summer Intern",co:"Emami Ltd.",logo:"https://www.google.com/s2/favicons?domain=emamiltd.in&sz=64",fb:"E",date:"Apr – Jul 2024 · Mumbai · 2 months",bullets:[
+  {role:"Summer Intern",co:"Emami Ltd.",logo:"https://www.google.com/s2/favicons?domain=emamiltd.in&sz=64",fb:"E",date:"Apr – Jul 2024 · Kolkata · 2 months",bullets:[
     "Conducted primary market research with 100+ stakeholders (retailers, wholesalers, distributors) across urban and rural West Bengal, including competitor analysis.",
     "Led design and implementation of a data-driven pilot to optimise rural distribution channels without additional investment.",
     "Led a team of 6 MRs to achieve 78% of sub-distributor target and 99% of EDWB target, expanding market reach."
@@ -1332,7 +1339,7 @@ const TX=cv.width/2,TY=cv.height/2,TR=Math.min(cv.width,cv.height)*0.44;
 const SPDHYPOT=Math.hypot(1.5,1.84);
 let score=0,shots=0,gameOver=false,aim={x:115,y:58,vx:1.5,vy:1.84},rips=[];
 let frameN=0,swipePending=false,nextSwipe=100;
-function gameReset(){score=0;shots=0;gameOver=false;rips=[];aim.x=115;aim.y=58;aim.vx=1.5;aim.vy=1.84;frameN=0;swipePending=false;nextSwipe=100;document.getElementById("sv").textContent=0;document.getElementById("sh").textContent=0;document.getElementById("gm").textContent="Click when the crosshair lines up!";}
+function gameReset(){score=0;shots=0;gameOver=false;rips=[];aim.x=115;aim.y=58;aim.vx=1.5;aim.vy=1.84;frameN=0;swipePending=false;nextSwipe=100;document.getElementById("sv").textContent=0;document.getElementById("sh").textContent=0;document.getElementById("gm").textContent="Click when the crosshair lines up!";var gc=document.getElementById("gc"),gh=document.getElementById("gh");if(gc){gc.textContent="";gc.classList.remove("show");}if(gh)gh.classList.remove("show");}
 function doBounce(isXwall){
   if(swipePending){
     const dx=TX-aim.x,dy=TY-aim.y,d=Math.hypot(dx,dy);
@@ -1343,10 +1350,11 @@ function doBounce(isXwall){
     const sc=SPDHYPOT/Math.hypot(aim.vx,aim.vy);aim.vx*=sc;aim.vy*=sc;
   }
 }
+const RING_FRACS=[0.42,0.5,0.6,0.7,0.8,0.9,1.0];
 function drawTarget(){
   ctx.fillStyle="#161613";ctx.fillRect(0,0,cv.width,cv.height);
   ctx.beginPath();ctx.arc(TX,TY,TR,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
-  for(let i=9;i>=5;i--){ctx.beginPath();ctx.arc(TX,TY,TR*(i/10),0,Math.PI*2);ctx.strokeStyle="#777";ctx.lineWidth=0.7;ctx.stroke();}
+  RING_FRACS.slice(1,6).forEach(f=>{ctx.beginPath();ctx.arc(TX,TY,TR*f,0,Math.PI*2);ctx.strokeStyle="#777";ctx.lineWidth=0.7;ctx.stroke();});
   ctx.beginPath();ctx.arc(TX,TY,TR*0.42,0,Math.PI*2);ctx.fillStyle="#111";ctx.fill();
   [0.34,0.26].forEach(f=>{ctx.beginPath();ctx.arc(TX,TY,TR*f,0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,0.28)";ctx.lineWidth=0.6;ctx.stroke();});
   ctx.beginPath();ctx.arc(TX,TY,TR*0.14,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
@@ -1381,15 +1389,22 @@ cv.addEventListener("click",()=>{
   if(gameOver)return;
   shots++;document.getElementById("sh").textContent=shots;
   const d=Math.hypot(aim.x-TX,aim.y-TY);
-  if(d<=TR){
-    const p=d<TR*.06?10:d<TR*.14?9:d<TR*.26?8:d<TR*.34?7:d<TR*.5?6:d<TR*.6?5:d<TR*.7?4:d<TR*.8?3:d<TR*.9?2:1;
+  const p=d<=TR*RING_FRACS[0]?10:d<=TR*RING_FRACS[1]?9:d<=TR*RING_FRACS[2]?8:d<=TR*RING_FRACS[3]?7:d<=TR*RING_FRACS[4]?6:d<=TR*RING_FRACS[5]?5:d<=TR?4:0;
+  if(p>0){
     score+=p;document.getElementById("sv").textContent=score;var fl=document.getElementById('ptsFlash');if(fl){fl.textContent='+'+p;fl.classList.remove('show');void fl.offsetWidth;fl.classList.add('show');}
-    if(shots<5){document.getElementById("gm").textContent={10:"Bullseye! 🎯",9:"Outstanding! ✨",8:"Great shot!",7:"Good hit! 👍",6:"Solid hit!",5:"Hit!",4:"On target",3:"Outer",2:"Edge shot",1:"Barely in"}[p];}
+    if(shots<5){document.getElementById("gm").textContent={10:"Bullseye! 🎯",9:"Outstanding! ✨",8:"Great shot!",7:"Good hit! 👍",6:"Solid hit!",5:"Hit!",4:"On target"}[p]||"Hit!";}
     rips.push({x:aim.x,y:aim.y,rad:5,o:.85});
   }else{
-    if(shots<5)document.getElementById("gm").textContent="Missed! Steady your aim 🫁";
+    if(shots<5)document.getElementById("gm").textContent="Missed! Steady your aim.";
   }
-  if(shots>=5){gameOver=true;document.getElementById("gm").textContent=`Final score: ${score} / 50`;}
+  if(shots>=5){
+    gameOver=true;
+    document.getElementById("gm").textContent="";
+    const lbl=score===50?"50/50. Perfect score. Are you sure you haven't done this before?":score>=45?score+"/50. Seriously steady hands. I'd want you on my team.":score>=38?score+"/50. Good eye. A little more patience and you're there.":score>=25?score+"/50. Not bad. Breathe, wait for it, then shoot.":score+"/50. Harder than it looks, isn't it? Have another go.";
+    var gc=document.getElementById("gc"),gh=document.getElementById("gh");
+    if(gc){gc.textContent=lbl;setTimeout(()=>gc.classList.add("show"),20);}
+    if(gh)setTimeout(()=>gh.classList.add("show"),20);
+  }
 });
 
 // BOOKS — "show all" toggle (phones only; the button is hidden on desktop)
