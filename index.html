@@ -623,8 +623,10 @@ h2.st em,.hero-name em{font-style:normal;color:var(--coral)}
 .hero-photo{border:none;border-radius:0;box-shadow:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .vf{position:absolute;inset:16px;pointer-events:none;color:#fff;transition:inset .4s cubic-bezier(.3,1.4,.5,1);background:linear-gradient(currentColor,currentColor) 0 0/28px 3px,linear-gradient(currentColor,currentColor) 0 0/3px 28px,linear-gradient(currentColor,currentColor) 100% 0/28px 3px,linear-gradient(currentColor,currentColor) 100% 0/3px 28px,linear-gradient(currentColor,currentColor) 0 100%/28px 3px,linear-gradient(currentColor,currentColor) 0 100%/3px 28px,linear-gradient(currentColor,currentColor) 100% 100%/28px 3px,linear-gradient(currentColor,currentColor) 100% 100%/3px 28px;background-repeat:no-repeat}
 @media(hover:hover){.hero-photo-wrap:hover .hero-photo{transform:scale(1.05)}.hero-photo-wrap:hover .vf{inset:30px}}
-.stk{position:absolute;z-index:30;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 3px 6px rgba(26,26,46,.24));transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:filter .2s}
-.stk.drag{cursor:grabbing;z-index:900;filter:drop-shadow(0 12px 18px rgba(26,26,46,.34))}
+/* stickers: plain shadow on their own layer, so iPhone Safari leaves no trail */
+.stk{position:absolute;z-index:30;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 8px rgba(26,26,46,.26);transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--r,0deg));will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.stk.drag{cursor:grabbing;z-index:900;box-shadow:0 12px 22px rgba(26,26,46,.36)}
+.s1,.k6{border-radius:50%}
 .stk svg{display:block}
 .s1{--r:-8deg;right:214px;top:14px}
 .s2{--r:7deg;right:0;top:4px;background:#015872;color:#fff;border:4px solid #fff;border-radius:18px;padding:9px 15px 9px 10px;display:flex;align-items:center;gap:7px;font:900 1.08rem/1.05 'Schibsted Grotesk',sans-serif}
