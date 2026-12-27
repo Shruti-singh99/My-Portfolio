@@ -832,7 +832,7 @@ h2.st em,.hero-name em{font-style:normal;color:var(--coral)}
 <div id="cr"></div><div id="cd"></div>
 
 <nav id="nav">
-  <div class="nav-logo">SS ✦</div>
+  <a class="nav-logo" href="#hero">SS ✦</a>
   <div class="nav-right">
   <ul class="nav-links" id="navlinks">
     <li><a href="#about">About</a></li>
@@ -1560,6 +1560,7 @@ window.addEventListener("scroll",()=>{
   document.getElementById("nav").classList.toggle("scrolled",scrollY>40);
   let cur="";secs.forEach(s=>{if(scrollY>=s.offsetTop-100)cur=s.id;});
   navAs.forEach(a=>{a.classList.toggle("active",a.getAttribute("href")==="#"+cur);});
+  if(!cur||cur==="hero")history.replaceState(null,"",location.pathname);
 });
 
 // REVEAL
