@@ -787,6 +787,42 @@ h2.st em,.hero-name em{font-style:normal;color:var(--coral)}
 @media(max-width:640px){#work .work-card{padding:22px}#work .work-steps p{grid-template-columns:1fr}#work h2.st{font-size:2.35rem}}
 
 .hero-scroll{left:0;bottom:12px}
+/* round 2: About and Education */
+#about{padding-bottom:56px}
+#education{background:var(--coral-light);padding-top:60px;padding-bottom:64px}
+#education h2.st{margin-bottom:26px}
+#education .edu-card{background:var(--white)}
+/* round 2: compact Proof of Work cards, two by two */
+#work h2.st{margin-bottom:16px}
+#work .section-intro{max-width:none;margin-bottom:24px}
+@media(min-width:641px){
+  #work{padding-top:72px;padding-bottom:72px}
+  #work .work-grid{grid-template-columns:1fr 1fr;gap:12px}
+  #work .work-card,#work .wc-wide{grid-column:auto}
+  #work .work-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;align-items:center;padding:15px 22px 16px}
+  #work .work-top,#work h3,#work .work-steps{grid-column:1/-1}
+  #work .work-top{margin-bottom:9px}
+  #work .work-stat{font-size:2.3rem;white-space:nowrap}
+  #work .work-stat-lbl{margin:0;font-size:.88rem;line-height:1.35;max-width:none}
+  #work .work-card h3{margin:9px 0 6px;font-size:1.1rem}
+  #work .work-steps{margin-top:0;gap:5px}
+  #work .work-steps p{font-size:.88rem;line-height:1.45;grid-template-columns:80px 1fr;gap:8px}
+}
+/* round 3: uneven work cards on desktop, the cards with more text are slightly longer */
+@media(min-width:901px){
+  #work .work-grid{grid-template-columns:repeat(20,1fr)}
+  #work .work-card,#work .wc-wide{grid-column:span 9}
+  #work .work-card:nth-child(2),#work .work-card:nth-child(3){grid-column:span 11}
+}
+/* round 2: shooting range line, no box, handwritten */
+.game-hint{background:none;border-radius:0;padding:0 6px;margin:0 0 6px;color:rgba(240,237,232,.86);font-size:.84rem;line-height:1.45}
+.game-hint b{display:block;margin:0 0 12px;font:400 1.75rem/1.1 'Covered By Your Grace',cursive;color:#CFE3E9;transform:rotate(-2deg)}
+.game-hint .hu{margin:0 0 0 8px}
+.game-hint .hu svg{left:-10px;top:-6px;width:calc(100% + 20px);height:calc(100% + 12px)}
+.game-hint .hu path{stroke:#EC6C82;stroke-width:2.5;animation:none}
+.game-hint.show .hu path{animation:scribble .9s .3s ease-out forwards}
+@media(max-width:640px){.game-hint{margin:14px 0 8px}.game-hint b{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.game-hint .hu path,.game-hint.show .hu path{animation:none;stroke-dashoffset:0}}
 
 </style>
 </head>
@@ -846,7 +882,7 @@ h2.st em,.hero-name em{font-style:normal;color:var(--coral)}
       <div class="stk s2"><svg viewBox="355 122 100 114" width="44" height="50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M366 172H426L420 222Q419 230 411 230H381Q373 230 372 222Z" fill="#6F4E37"/><path d="M425 182Q446 180 443 198 440 214 421 212"/><path d="M384 160Q378 150 384 142M408 160Q402 150 408 142"/></svg><b>Runs on<br/>coffee</b></div>
       <div class="stk s3">Customer<br/>is the main<br/>character</div>
       <div class="stk s4">But why?</div>
-      <div class="stk s5"><b>10.9</b>steady hands</div>
+      <div class="stk s5"><b>24/7</b>idea mode</div>
       <div class="hint"><span>psst, drag us!</span><svg viewBox="0 0 26 48" width="26" height="48"><path d="M23 44C8 38 4 22 12 5M3 15 12 5 21 14"/></svg></div>
     </div>
   </div>
@@ -1074,7 +1110,7 @@ h2.st em,.hero-name em{font-style:normal;color:var(--coral)}
       </div>
       <div class="gmsg" id="gm">Click when the crosshair lines up!</div>
       <div class="game-comment" id="gc" aria-live="polite"></div>
-      <p class="game-hint" id="gh"><b>The real thing is even better.</b> Find a shooting range near you and try it with a coach.</p>
+      <p class="game-hint" id="gh"><b>The real thing is <span class="hu">even better!<svg viewBox="0 0 250 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 12C90 -2 236 2 242 30 246 58 60 62 14 46 -8 36 20 10 120 7"/></svg></span></b>Find a shooting range near you and try it with a coach.</p>
       <button class="game-restart" onclick="gameReset()">↺ Restart</button>
     </div>
   </div>
@@ -1690,6 +1726,8 @@ if(fabWrap&&fabToggle&&fabMenu){
   });
 }
 
+// Sticker hint: goes back to "psst, drag us!" once the hero is off screen
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting){const h=document.querySelector(".hint span");if(h)h.textContent="psst, drag us!";}}).observe(document.getElementById("hero"));
 // Draggable stickers
 document.querySelectorAll(".stk").forEach(el=>{
   let x=0,y=0,sx=0,sy=0;
