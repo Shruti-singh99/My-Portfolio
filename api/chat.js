@@ -195,7 +195,7 @@ export default async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 300, system, messages }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 1024, system, messages }),
       signal: ctrl.signal
     });
     clearTimeout(tid);
