@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#003748"/>
+  <text x="16" y="13" font-family="Arial,sans-serif" font-weight="bold" font-size="11" fill="#ffffff" text-anchor="middle">SS</text>
+  <polygon points="16,19 17.4,22.1 20.8,22.4 18.4,24.5 19.1,27.9 16,26.1 12.9,27.9 13.6,24.5 11.2,22.4 14.6,22.1" fill="#E8603C"/>
+</svg>
