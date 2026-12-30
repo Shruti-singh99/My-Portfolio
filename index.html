@@ -1414,28 +1414,14 @@ const ACH=[
       const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-10)}),signal:ctrl.signal});
       clearTimeout(tid);
       const d=await r.json().catch(()=>({}));
-      reply=d.reply||"I couldn't answer that just now. Please try again, or email Shruti.";
+      reply=d.reply||"I've briefly lost my train of thought. Shruti built me, so I assure you this is very off-brand. Try again, or use the contact button.";
       if(r.ok)history.push({role:"assistant",content:reply});else history.pop();
-    }catch(e){reply="I couldn't answer that just now. Please try again, or email Shruti.";history.pop();}
+    }catch(e){reply="I've briefly lost my train of thought. Shruti built me, so I assure you this is very off-brand. Try again, or use the contact button.";history.pop();}
     reply=reply.replace(/—/g,",");t.innerHTML=linkify(reply);box.scrollTop=box.scrollHeight;
     busy=false;send.disabled=false;input.focus({preventScroll:true});
   }
   form.addEventListener("submit",e=>{e.preventDefault();ask(input.value);});
-  const CANNED_ANSWERS={
-    'Who are you, Ally? 👋':"I’m Ally, the AI assistant on Shruti’s site. Ask me about her work, her shooting, her books or her coffee. I can get things wrong, so for anything important, email her.",
-    'What makes Shruti different? ✨':"She starts with people. She has seen customers from three sides: business development at The CSR Journal, market research with 100+ retailers, wholesalers and distributors at Emami, and product at Altimetrik. She went into product without a product background and led a 10-member team as Product Owner. She has also competed in rifle shooting at national level.",
-    'Marketing or product: which is she? 🤔':"Both, and the customer is what connects them. She has an MBA in Marketing and has worked on partnerships, campaigns and market research. At Altimetrik, she led client discovery, prioritised the backlog and planned the roadmap. In either role, she starts with what people actually need.",
-    'Why rifle shooting? 🎯':"For Shruti, it’s equal parts sport and meditation: 10 metres, a coin-sized target, and nothing but stillness between you and it. She qualified for India Team Trials at AIR 157, and credits the range with teaching her life’s greatest lessons: one flinch ruins a shot, one bad assumption ruins a roadmap. 🎯"
-  };
-  box.querySelectorAll(".ask-suggest button").forEach(b=>b.addEventListener("click",()=>{
-    const q=b.textContent;
-    if(CANNED_ANSWERS[q]){
-      if(empty)empty.remove();
-      add("user",q);
-      add("bot",CANNED_ANSWERS[q]);
-      box.scrollTop=box.scrollHeight;
-    }else{ask(q);}
-  }));
+  box.querySelectorAll(".ask-suggest button").forEach(b=>b.addEventListener("click",()=>{ask(b.textContent);}));
 })();
 
 // THEME TOGGLE
